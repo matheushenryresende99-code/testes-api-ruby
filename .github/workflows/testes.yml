@@ -13,10 +13,10 @@ jobs:
       - name: Instalar o Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '2.6'
+          ruby-version: '3.2'
 
       - name: Instalar as ferramentas
-        run: gem install httparty rspec multi_json:1.15.0 cucumber:3.1.2
+        run: gem install httparty rspec cucumber
 
       - name: Rodar os testes
         run: cucumber
