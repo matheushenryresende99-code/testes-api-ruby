@@ -1,0 +1,22 @@
+name: Rodar Testes de API
+
+on: [push]
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Instalar o Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '2.6'
+
+      - name: Instalar as ferramentas
+        run: gem install httparty rspec multi_json:1.15.0 cucumber:3.1.2
+
+      - name: Rodar os testes
+        run: cucumber
